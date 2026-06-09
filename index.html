@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Governança — Lançamentos v2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+      color: white;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      flex-shrink: 0;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    header h1 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    header p {
+      font-size: 11px;
+      opacity: 0.75;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    #live-badge {
+      font-size: 11px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    #live-badge::before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6dd400;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    #reload-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    #reload-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .iframe-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      position: relative;
+    }
+
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      min-height: 0;
+      background: white;
+    }
+
+    footer {
+      background: white;
+      border-top: 1px solid #dde1e7;
+      padding: 6px 24px;
+      font-size: 11px;
+      color: #888;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <div class="logo">📋</div>
+      <div>
+        <h1>Mapa Governança — Lançamentos</h1>
+        <p>Grupo VR · Atualizado automaticamente via SharePoint</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="live-badge">Ao vivo</span>
+      <button id="reload-btn" onclick="reloadFrame()">↻ Recarregar</button>
+    </div>
+  </header>
+
+  <div class="iframe-wrapper">
+    <iframe
+      id="spreadsheet-frame"
+      src="https://grupovr-my.sharepoint.com/personal/carolina_bede_vr_com_br/_layouts/15/Doc.aspx?sourcedoc={3413ccef-8819-433d-812d-77d3f765c06b}&action=embedview&wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&wdInConfigurator=True&edaebf=rslc0"
+      title="Mapa Governança Lançamentos v2"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <footer>
+    <span id="last-reload">—</span>
+    <span>Recarrega automaticamente a cada 5 minutos</span>
+  </footer>
+
+  <script>
+    const frame = document.getElementById('spreadsheet-frame');
+    const lastReload = document.getElementById('last-reload');
+
+    function fmt(d) {
+      return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function reloadFrame() {
+      const src = frame.src;
+      frame.src = '';
+      setTimeout(() => { frame.src = src; }, 100);
+    }
+
+    frame.addEventListener('load', () => {
+      lastReload.textContent = 'Última atualização: ' + fmt(new Date());
+    });
+
+    setInterval(reloadFrame, 5 * 60 * 1000);
+  </script>
+
+</body>
+</html>
